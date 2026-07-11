@@ -132,7 +132,7 @@ export function ServiceChapter({ service }: ServiceChapterProps) {
                 variant={isLight ? "ghost" : "primary"}
                 className={
                   isLight
-                    ? "border-bg/35 bg-transparent !text-bg hover:border-bg hover:!text-bg"
+                    ? "border-bg/35 bg-transparent !text-bg hover:border-bg hover:!text-bg active:border-bg active:!text-bg"
                     : undefined
                 }
               >

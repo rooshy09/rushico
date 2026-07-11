@@ -62,7 +62,7 @@ export function HomepageHero() {
             {heroSignals.map((signal) => (
               <div
                 key={signal}
-                className="border border-line bg-bg/60 px-4 py-3 text-sm font-semibold text-text transition hover:border-accent hover:text-accent"
+                className="border border-line bg-bg/60 px-4 py-3 text-sm font-semibold text-text transition hover:border-accent hover:text-accent active:border-accent active:text-accent"
               >
                 {signal}
               </div>

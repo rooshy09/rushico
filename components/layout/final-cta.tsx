@@ -39,7 +39,7 @@ export function FinalCta({
         <button
           type="button"
           onClick={(event) => onStartProject(event.currentTarget)}
-          className="group min-h-56 border border-line bg-accent p-6 text-left text-bg transition hover:bg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-bg"
+          className="group min-h-56 touch-manipulation border border-line bg-accent p-6 text-left text-bg transition hover:bg-text active:bg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-bg"
         >
           <span className="flex h-full flex-col justify-between">
             <span className="text-xs font-semibold uppercase">Get in touch</span>
@@ -47,7 +47,7 @@ export function FinalCta({
               <span className="text-5xl font-semibold leading-none sm:text-7xl">
                 Start a Project
               </span>
-              <span className="text-3xl transition group-hover:translate-x-1">→</span>
+              <span className="text-3xl transition group-hover:translate-x-1 group-active:translate-x-1">→</span>
             </span>
           </span>
         </button>

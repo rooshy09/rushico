@@ -50,8 +50,8 @@ export function RelatedWork({ entries, light = false }: RelatedWorkProps) {
               <span
                 className={
                   light
-                    ? "text-sm leading-6 text-bg/65 transition group-hover:text-bg"
-                    : "text-sm leading-6 text-muted transition group-hover:text-text"
+                    ? "text-sm leading-6 text-bg/65 transition group-hover:text-bg group-active:text-bg"
+                    : "text-sm leading-6 text-muted transition group-hover:text-text group-active:text-text"
                 }
               >
                 {description}{" "}

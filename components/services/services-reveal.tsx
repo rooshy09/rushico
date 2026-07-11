@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 type RevealElement = "div" | "span" | "li" | "p";
 type RevealVariant = "rise" | "fade" | "mask" | "left" | "right";
-type RevealState = "idle" | "pending" | "visible";
+type RevealState = "pending" | "visible";
 
 type ServicesRevealProps = {
   as?: RevealElement;
@@ -36,7 +36,9 @@ export function ServicesReveal({
   variant = "rise",
 }: ServicesRevealProps) {
   const elementRef = useRef<HTMLElement>(null);
-  const [state, setState] = useState<RevealState>(eager ? "visible" : "idle");
+  const [state, setState] = useState<RevealState>(
+    eager ? "visible" : "pending",
+  );
 
   useEffect(() => {
     const element = elementRef.current;

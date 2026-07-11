@@ -8,7 +8,7 @@ type ServiceCardProps = {
 
 export function ServiceCard({ service }: ServiceCardProps) {
   return (
-    <article className="flex min-h-80 flex-col justify-between border border-line bg-surface p-6 transition duration-200 hover:border-accent/70 hover:bg-surface-soft">
+    <article className="flex min-h-80 flex-col justify-between border border-line bg-surface p-6 transition duration-200 hover:border-accent/70 hover:bg-surface-soft active:border-accent/70 active:bg-surface-soft">
       <div>
         <p className="mb-4 text-xs font-semibold uppercase text-accent">{service.slug}</p>
         <h2 className="text-2xl font-semibold leading-tight text-text">{service.title}</h2>

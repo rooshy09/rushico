@@ -49,7 +49,7 @@ export function WorkIndex() {
                   "min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   isActive
                     ? "border-accent bg-accent/10 text-accent"
-                    : "border-line bg-surface/55 text-muted hover:border-accent/70 hover:text-text",
+                    : "border-line bg-surface/55 text-muted hover:border-accent/70 hover:text-text active:border-accent/70 active:text-text",
                 )}
               >
                 {filter}
@@ -80,7 +80,7 @@ export function WorkIndex() {
             <button
               type="button"
               onClick={() => selectFilter("All")}
-              className="mt-7 min-h-11 border-b border-accent text-sm font-semibold text-accent transition hover:border-text hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="mt-7 min-h-11 touch-manipulation border-b border-accent text-sm font-semibold text-accent transition hover:border-text hover:text-text active:border-text active:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               View all work
             </button>

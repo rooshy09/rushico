@@ -81,7 +81,7 @@ export function MenuPanel({
                 shouldRestoreFocusRef.current = false;
                 onClose();
               }}
-              className="flex border-t border-line py-4 text-4xl font-semibold leading-none text-text transition hover:text-accent"
+              className="flex touch-manipulation border-t border-line py-4 text-4xl font-semibold leading-none text-text transition hover:text-accent active:text-accent"
             >
               {link.label}
             </Link>
@@ -92,7 +92,7 @@ export function MenuPanel({
               shouldRestoreFocusRef.current = false;
               onStartProject();
             }}
-            className="flex w-full border-y border-line py-4 text-left text-4xl font-semibold leading-none text-text transition hover:text-accent"
+            className="flex w-full touch-manipulation border-y border-line py-4 text-left text-4xl font-semibold leading-none text-text transition hover:text-accent active:text-accent"
           >
             Start a Project
           </button>
@@ -110,7 +110,7 @@ export function MenuPanel({
                     shouldRestoreFocusRef.current = false;
                     onClose();
                   }}
-                  className="flex min-h-11 items-center text-sm text-muted transition hover:text-text"
+                  className="flex min-h-11 touch-manipulation items-center text-sm text-muted transition hover:text-text active:text-text"
                 >
                   {service.title}
                 </Link>

@@ -192,7 +192,7 @@ export function StartProjectModal({
           <Button
             variant="ghost"
             onClick={closeModal}
-            className="border-bg/25 bg-transparent !text-bg hover:border-bg hover:!text-bg"
+            className="border-bg/25 bg-transparent !text-bg hover:border-bg hover:!text-bg active:border-bg active:!text-bg"
           >
             Close
           </Button>
@@ -298,7 +298,7 @@ export function StartProjectModal({
                 <Button
                   variant="line"
                   onClick={copyProjectBrief}
-                  className="border-bg/40 !text-bg hover:border-bg hover:!text-bg sm:self-start"
+                  className="border-bg/40 !text-bg hover:border-bg hover:!text-bg active:border-bg active:!text-bg sm:self-start"
                 >
                   Copy Project Brief
                 </Button>
@@ -307,7 +307,7 @@ export function StartProjectModal({
                 Prefer to write directly?{" "}
                 <a
                   href={`mailto:${siteConfig.contactEmail}`}
-                  className="inline-flex min-h-11 items-center font-semibold text-bg underline decoration-bg/40 underline-offset-4 hover:decoration-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bg"
+                  className="inline-flex min-h-11 touch-manipulation items-center font-semibold text-bg underline decoration-bg/40 underline-offset-4 hover:decoration-bg active:decoration-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bg"
                 >
                   {siteConfig.contactEmail}
                 </a>

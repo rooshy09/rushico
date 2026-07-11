@@ -99,7 +99,7 @@ export default function ServicesPage() {
                 <span className="services-index-number text-xs font-semibold text-accent transition duration-300">
                   {service.number}
                 </span>
-                <span className="text-sm font-semibold leading-5 text-text transition group-hover:text-accent">
+                <span className="text-sm font-semibold leading-5 text-text transition group-hover:text-accent group-active:text-accent">
                   {service.title}
                 </span>
               </a>
