@@ -63,6 +63,12 @@ button {
   cursor: pointer;
 }
 
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 ::selection {
   background: rgba(255, 106, 26, 0.35);
   color: var(--text);
@@ -72,7 +78,8 @@ button {
   animation: logo-rail-scroll 30s linear infinite;
 }
 
-.logo-rail-track:hover {
+.logo-rail-track:hover,
+.logo-rail-track:active {
   animation-play-state: paused;
 }
 
@@ -94,6 +101,7 @@ button {
 
 .services-reveal[data-state="pending"] {
   opacity: 0;
+  will-change: opacity, transform, clip-path;
   transition:
     opacity var(--services-reveal-duration) cubic-bezier(0.22, 1, 0.36, 1),
     transform var(--services-reveal-duration) cubic-bezier(0.22, 1, 0.36, 1),
@@ -159,7 +167,16 @@ button {
   transform: scaleX(1);
 }
 
+.services-index-link:active::after {
+  transform: scaleX(1);
+}
+
 .services-index-link:focus-visible .services-index-number {
+  filter: brightness(1.18);
+  transform: translate3d(3px, 0, 0);
+}
+
+.services-index-link:active .services-index-number {
   filter: brightness(1.18);
   transform: translate3d(3px, 0, 0);
 }
@@ -173,7 +190,16 @@ button {
   background: color-mix(in srgb, var(--related-accent) 9%, transparent);
 }
 
+.service-related-link:active {
+  border-color: var(--related-accent);
+  background: color-mix(in srgb, var(--related-accent) 9%, transparent);
+}
+
 .service-related-link:focus-visible .service-related-arrow {
+  transform: translate3d(3px, -3px, 0);
+}
+
+.service-related-link:active .service-related-arrow {
   transform: translate3d(3px, -3px, 0);
 }
 

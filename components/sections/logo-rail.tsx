@@ -26,10 +26,10 @@ export function LogoRail() {
                 <img
                   src={item.logoSrc}
                   alt={item.name}
-                  className="max-h-6 max-w-36 opacity-75 transition duration-200 group-hover:opacity-100"
+                  className="max-h-6 max-w-36 opacity-75 transition duration-200 group-hover:opacity-100 group-active:opacity-100"
                 />
               ) : (
-                <span className="text-sm font-semibold uppercase text-text/72 transition duration-200 group-hover:text-accent sm:text-base">
+                <span className="text-sm font-semibold uppercase text-text/72 transition duration-200 group-hover:text-accent group-active:text-accent sm:text-base">
                   {item.name}
                 </span>
               )}

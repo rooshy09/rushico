@@ -21,7 +21,6 @@ export function ProjectReveal({
   delay = "none",
 }: ProjectRevealProps) {
   const elementRef = useRef<HTMLDivElement>(null);
-  const [isReady, setIsReady] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -31,7 +30,6 @@ export function ProjectReveal({
     ).matches;
 
     if (!element || reducedMotion || !("IntersectionObserver" in window)) {
-      setIsReady(true);
       setIsVisible(true);
       return;
     }
@@ -46,7 +44,6 @@ export function ProjectReveal({
       { threshold: 0.12 },
     );
 
-    setIsReady(true);
     observer.observe(element);
 
     return () => observer.disconnect();
@@ -57,10 +54,11 @@ export function ProjectReveal({
       ref={elementRef}
       data-project-reveal=""
       className={cn(
-        "transition-[opacity,transform] duration-700 ease-out motion-reduce:transform-none motion-reduce:opacity-100",
+        "transform-gpu transition-[opacity,transform] duration-700 ease-out motion-reduce:transform-none motion-reduce:opacity-100",
         delayClasses[delay],
-        isReady && !isVisible && "translate-y-5 opacity-0",
-        (!isReady || isVisible) && "translate-y-0 opacity-100",
+        isVisible
+          ? "translate-y-0 opacity-100"
+          : "translate-y-5 opacity-0",
         className,
       )}
     >

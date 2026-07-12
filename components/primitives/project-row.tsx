@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import type { Project, ProjectPreviewImage } from "@/data/projects";
 import { Badge } from "@/components/primitives/badge";
@@ -23,6 +23,7 @@ export function ProjectRow({
   onExpandedChange,
 }: ProjectRowProps) {
   const [internalIsExpanded, setInternalIsExpanded] = useState(false);
+  const lastPointerTypeRef = useRef<string | null>(null);
   const isExpanded = controlledIsExpanded ?? internalIsExpanded;
   const detailsId = `${variant}-${project.slug}-details`;
 
@@ -70,13 +71,18 @@ export function ProjectRow({
         type="button"
         aria-expanded={isExpanded}
         aria-controls={detailsId}
+        onPointerDown={(event) => {
+          lastPointerTypeRef.current = event.pointerType;
+        }}
         onClick={(event) => {
           const isPointerClick = event.detail > 0;
+          const pointerType = lastPointerTypeRef.current;
           const hasHoverPointer = window.matchMedia(
             "(hover: hover) and (pointer: fine)",
           ).matches;
+          lastPointerTypeRef.current = null;
 
-          if (isPointerClick && hasHoverPointer) {
+          if (isPointerClick && pointerType === "mouse" && hasHoverPointer) {
             return;
           }
 
@@ -89,7 +95,7 @@ export function ProjectRow({
           }
         }}
         className={cn(
-          "grid w-full min-w-0 gap-5 py-6 text-left transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent lg:grid-cols-[0.72fr_1.18fr_0.82fr] lg:items-start",
+          "grid w-full min-w-0 touch-manipulation gap-5 py-6 text-left transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent lg:grid-cols-[0.72fr_1.18fr_0.82fr] lg:items-start",
           variant === "work" && "sm:py-8 lg:py-9",
           isExpanded && "bg-[var(--project-color)] px-5 text-[var(--project-foreground)] sm:px-7",
         )}
@@ -100,7 +106,7 @@ export function ProjectRow({
             variant === "work" && "sm:text-5xl",
             isExpanded
               ? "text-[var(--project-foreground)]"
-              : "text-text group-hover:text-accent",
+              : "text-text group-hover:text-accent group-active:text-accent",
           )}
         >
           {project.name}
@@ -156,14 +162,14 @@ export function ProjectRow({
               <LinkButton
                 href={project.href}
                 variant="line"
-                className="border-[var(--project-foreground)] text-[var(--project-foreground)] hover:border-[var(--project-foreground)] hover:text-[var(--project-foreground)]"
+                className="border-[var(--project-foreground)] text-[var(--project-foreground)] hover:border-[var(--project-foreground)] hover:text-[var(--project-foreground)] active:border-[var(--project-foreground)] active:text-[var(--project-foreground)]"
               >
                 {ctaLabel} <span aria-hidden="true">↗</span>
               </LinkButton>
               <button
                 type="button"
                 onClick={() => setExpanded(false)}
-                className="min-h-11 text-sm font-semibold underline decoration-[color:color-mix(in_srgb,var(--project-foreground)_40%,transparent)] underline-offset-8 transition hover:decoration-[var(--project-foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--project-foreground)]"
+                className="min-h-11 touch-manipulation text-sm font-semibold underline decoration-[color:color-mix(in_srgb,var(--project-foreground)_40%,transparent)] underline-offset-8 transition hover:decoration-[var(--project-foreground)] active:decoration-[var(--project-foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--project-foreground)]"
               >
                 Close preview
               </button>

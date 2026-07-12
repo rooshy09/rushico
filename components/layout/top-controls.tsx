@@ -25,7 +25,7 @@ export function TopControls({ onOpenMenu, onOpenProject }: TopControlsProps) {
         </div>
         <Link
           href="/"
-          className="absolute left-1/2 inline-flex min-h-11 min-w-11 -translate-x-1/2 items-center justify-center px-2 text-sm font-semibold tracking-normal text-text transition hover:text-accent sm:text-lg"
+          className="absolute left-1/2 inline-flex min-h-11 min-w-11 -translate-x-1/2 touch-manipulation items-center justify-center px-2 text-sm font-semibold tracking-normal text-text transition hover:text-accent active:text-accent sm:text-lg"
           aria-label="RushiCo home"
         >
           RushiCo

@@ -41,7 +41,7 @@ export function ProcessSection() {
         {processSteps.map((step, index) => (
           <article
             key={step.title}
-            className="grid gap-5 border-b border-line py-7 transition duration-200 hover:border-accent/60 lg:grid-cols-[0.28fr_0.72fr] lg:items-start"
+            className="grid gap-5 border-b border-line py-7 transition duration-200 hover:border-accent/60 active:border-accent/60 lg:grid-cols-[0.28fr_0.72fr] lg:items-start"
           >
             <div className="flex items-center gap-4">
               <span className="text-xs font-semibold uppercase text-accent">

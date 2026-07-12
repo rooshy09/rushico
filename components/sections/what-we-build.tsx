@@ -28,7 +28,7 @@ export function WhatWeBuild() {
         {services.map((service, index) => (
           <article
             key={service.slug}
-            className="flex min-h-80 flex-col justify-between border border-line bg-surface p-5 transition duration-200 hover:border-accent/70 hover:bg-surface-soft"
+            className="flex min-h-80 flex-col justify-between border border-line bg-surface p-5 transition duration-200 hover:border-accent/70 hover:bg-surface-soft active:border-accent/70 active:bg-surface-soft"
           >
             <div>
               <div className="mb-5 flex items-center justify-between text-xs uppercase text-muted">
